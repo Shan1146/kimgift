@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💌 Birthday Letter for Kim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(#ffe4ec, #ffcad4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 110vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .envelope {
+      width: 100x;
+      height: 300px;
+      background: #725151;
+      border: 2px solid #d4a5a5;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      position: relative;
+      cursor: pointer;
+      transition: 0.5s ease;
+      perspective: 100px;
+    }
+
+    .flap {
+      width: 100%;
+      height: 100%;
+      background: #ffafcc;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 10px 10px 0 0;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.8s ease;
+      z-index: 2;
+    }
+
+    .letter {
+      opacity: 0;
+      padding: 20px;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.5;
+      color: #fdfdfd;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      z-index: 1;
+      transition: opacity 1s ease 0.3s;
+      overflow-y: auto;
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff6b81;
+      bottom: 10px;
+      right: 10px;
+      clip-path: path("M15 30 C-10 10, 15 -10, 30 10 C45 -10, 70 10, 45 30 Z");
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .opened .flap {
+      transform: rotateX(-180deg);
+    }
+
+    .opened .letter {
+      opacity: 1;
+    }
+
+    @media (max-width: 100px) {
+      .envelope {
+        width: 50%;
+        height: auto;
+      }
+
+    }
+    .audio-player {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+      }
+  </style>
+</head>
+
+<div>
+     
+
+<body>
+
+  <div class="envelope" onclick="openLetter(this)">
+    <div class="flap"></div>
+    <div class="letter">
+      <h2>Happy Birthday Kimberly Nicole 🎉💖</h2>
+      <p>‎Dear Kim, happiest 16th or 17th birthday!</p>
+      <p>
+       ‎You were born on this day to make the world brighter and you truly made mine shine. Every message and reply from you brings joy to my day, and I hope we keep chatting, laughing, and staying close until the day we finally meet.
+‎
+      <p>
+       I still remember the day we met in an online game Mobile Legends: Bang Bang. Your hero was Nana, and mine was Bane. You thought I was a girl, so you added me and I accepted it! That simple and funny moment started something truly special. From ML to Instagram and TikTok, we built a connection I really treasure.
+      <p>
+        ‎All those moments are now beautiful memories to me. I don't know why, but I still remember everything we talked about from our chats about music, art, and songs, to the way you made even simple conversations feel meaningful.
+      <p>
+       ‎I'll never forget the time you recommended the song "Hiwaga" by Tatin DC I ended up really liking it.
+      </p>
+      <p>Thank you for sharing it with me.
+‎</p>
+<p>Though I can't be there to hold you on your special day, please know that my heart is right there with you, celebrating from afar.</p>
+<p>‎I hope you like the digital gift I made for you - I poured my heart into it just for you. You deserve all the love, smiles, and happiness in the world today and always.</p>
+<p>‎Enjoy your day, my Kim. Always take care, stay kind, and never forget how special you are to me.</p>
+      <p style="margin-top:20px;">
+        With love, <br/>
+        Sean (Shan) 💕
+      </p>
+    </div>
+    <div class="heart"></div>
+  </div>
+
+  <script>
+    function openLetter(el) {
+      el.classList.toggle('opened');
+    }
+  </script>
+ <button id="playButton">🎵 Play Music</button>
+
+<script>
+  const audio = new Audio("Tatin DC - Hiwaga (Official Lyric Video).mp3");
+  const button = document.getElementById("playButton");
+
+  let isPlaying = false;
+
+  button.addEventListener("click", () => {
+    if (!isPlaying) {
+      audio.play();
+      button.textContent = "⏸ Pause Music";
+      isPlaying = true;
+    } else {
+      audio.pause();
+      button.textContent = "🎵 Play Music";
+      isPlaying = false;
+    }
+  });
+</script>
+</body>
+</html>

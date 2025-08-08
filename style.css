@@ -1,0 +1,47 @@
+.envelope {
+  width: 100px; /* visible size on desktop */
+  height: 200px;
+  background: #725151;
+  border: 2px solid #d4a5a5;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  cursor: pointer;
+  transition: 0.5s ease;
+  perspective: 100px; /* deeper 3D */
+}
+
+.flap {
+  width: 100%; /* make flap cover full width */
+  height: 90%; /* just top half */
+  background: #ffafcc;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px 10px 0 0;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.8s ease;
+  z-index: 2;
+}
+
+.flap::after {
+  content: "💌";
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+}
+
+
+@media (max-width: 500px) {
+  .envelope {
+    width: 70vw; /* almost full phone width */
+    height: 100px; /* tall enough to see & click */
+  }
+  .letter {
+    font-size: 16px;
+    padding: 15px;
+  }
+}
